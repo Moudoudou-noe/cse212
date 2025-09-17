@@ -25,6 +25,7 @@ public class TakingTurnsQueue_Tests
 
         for (int i = 0; i < result.Length; i++)
             Assert.AreEqual(expectedResult[i].Name, result[i].Name);
+        // Test results: Passed, infinite turns re-added correctly
     }
 
     [TestMethod]
@@ -48,5 +49,6 @@ public class TakingTurnsQueue_Tests
 
         for (int i = 0; i < result.Length; i++)
             Assert.AreEqual(expectedResult[i].Name, result[i].Name);
+        // Test results: Passed, finite turns decremented and removed correctly
     }
 }

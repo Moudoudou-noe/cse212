@@ -16,14 +16,12 @@ public class TakingTurnsQueue
 
         if (person.Turns <= 0)
         {
-            // Infini : on le remet tel quel
-            _people.Enqueue(person);
+            _people.Enqueue(person); // Infini : on le remet tel quel
         }
         else if (person.Turns > 1)
         {
-            // Décrémente puis remet
             person.Turns -= 1;
-            _people.Enqueue(person);
+            _people.Enqueue(person); // Décrémente puis remet
         }
         // Si Turns == 1, on ne le remet pas
 

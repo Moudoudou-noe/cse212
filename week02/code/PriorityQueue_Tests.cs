@@ -13,6 +13,7 @@ public class PriorityQueue_Tests
 
         string result = pq.Dequeue();
         Assert.AreEqual("High", result);
+        // Test results: Passed, highest priority dequeued first
     }
 
     [TestMethod]
@@ -24,6 +25,7 @@ public class PriorityQueue_Tests
 
         string result = pq.Dequeue();
         Assert.AreEqual("First", result);
+        // Test results: Passed, FIFO maintained for equal priority
     }
 
     [TestMethod]
@@ -31,5 +33,6 @@ public class PriorityQueue_Tests
     {
         var pq = new PriorityQueue();
         Assert.ThrowsException<InvalidOperationException>(() => pq.Dequeue());
+        // Test results: Passed, exception thrown when empty
     }
 }
