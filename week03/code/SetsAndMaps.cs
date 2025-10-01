@@ -1,3 +1,8 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using System.Net.Http;
 using System.Text.Json;
 
 public static class SetsAndMaps
@@ -21,8 +26,25 @@ public static class SetsAndMaps
     /// <param name="words">An array of 2-character words (lowercase, no duplicates)</param>
     public static string[] FindPairs(string[] words)
     {
-        // TODO Problem 1 - ADD YOUR CODE HERE
-        return [];
+        
+        if (words == null || words.Length == 0) return new string[0];
+        var set = new HashSet<string>(words);
+        var result = new List<string>();
+        foreach (var w in words)
+        {
+            if (string.IsNullOrEmpty(w) || w.Length != 2) continue;
+            var rev = new string(new char[] { w[1], w[0] });
+            if (rev == w) continue;
+            if (set.Contains(rev))
+            {
+                // Only add once: ensure a consistent ordering to avoid duplicates
+                if (string.Compare(w, rev, StringComparison.Ordinal) < 0)
+                {
+                    result.Add($"{w} & {rev}");
+                }
+            }
+        }
+        return result.ToArray();
     }
 
     /// <summary>
@@ -41,8 +63,18 @@ public static class SetsAndMaps
         var degrees = new Dictionary<string, int>();
         foreach (var line in File.ReadLines(filename))
         {
-            var fields = line.Split(",");
-            // TODO Problem 2 - ADD YOUR CODE HERE
+            var fields = line.Split(',');
+            if (fields.Length < 4) continue;
+            var degree = fields[3].Trim();
+            if (string.IsNullOrEmpty(degree)) continue;
+            if (degrees.ContainsKey(degree))
+            {
+                degrees[degree]++;
+            }
+            else
+            {
+                degrees[degree] = 1;
+            }
         }
 
         return degrees;
@@ -66,8 +98,23 @@ public static class SetsAndMaps
     /// </summary>
     public static bool IsAnagram(string word1, string word2)
     {
-        // TODO Problem 3 - ADD YOUR CODE HERE
-        return false;
+        
+        if (word1 == null || word2 == null) return false;
+        var a = new string(word1.Where(c => !char.IsWhiteSpace(c)).ToArray()).ToLowerInvariant();
+        var b = new string(word2.Where(c => !char.IsWhiteSpace(c)).ToArray()).ToLowerInvariant();
+        if (a.Length != b.Length) return false;
+        var dict = new Dictionary<char,int>();
+        foreach (var c in a)
+        {
+            if (dict.ContainsKey(c)) dict[c]++; else dict[c] = 1;
+        }
+        foreach (var c in b)
+        {
+            if (!dict.ContainsKey(c)) return false;
+            dict[c]--;
+            if (dict[c] < 0) return false;
+        }
+        return dict.Values.All(v => v == 0);
     }
 
     /// <summary>
@@ -96,11 +143,17 @@ public static class SetsAndMaps
 
         var featureCollection = JsonSerializer.Deserialize<FeatureCollection>(json, options);
 
-        // TODO Problem 5:
-        // 1. Add code in FeatureCollection.cs to describe the JSON using classes and properties 
-        // on those classes so that the call to Deserialize above works properly.
-        // 2. Add code below to create a string out each place a earthquake has happened today and its magitude.
-        // 3. Return an array of these string descriptions.
-        return [];
+        
+        var descriptions = new List<string>();
+        if (featureCollection?.Features != null)
+        {
+            foreach (var f in featureCollection.Features)
+            {
+                var place = f?.Properties?.Place ?? "Unknown place";
+                var mag = f?.Properties?.Mag.HasValue == true ? f.Properties.Mag.Value.ToString() : "N/A";
+                descriptions.Add($"{place} - Mag {mag}");
+            }
+        }
+        return descriptions.ToArray();
     }
 }
