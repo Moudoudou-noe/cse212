@@ -1,4 +1,5 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using LinkedListProject; // <- IMPORTANT : pour accéder à LinkedList et Node
 
 // DO NOT MODIFY THIS FILE
 
