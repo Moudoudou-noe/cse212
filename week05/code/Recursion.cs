@@ -1,4 +1,4 @@
-// ...existing code...
+
 using System.Collections.Generic;
 using System;
 
@@ -28,7 +28,7 @@ public static class Recursion
 
     public static decimal CountWaysToClimb(int s, Dictionary<int, decimal>? remember = null)
     {
-        // initialiser le cache dès le départ pour que les appels récurrents partagent la même table
+        // initialize the cache from the start so that recurring calls share the same table
         if (remember == null) remember = new Dictionary<int, decimal>();
 
         if (remember.ContainsKey(s)) return remember[s];
@@ -40,11 +40,11 @@ public static class Recursion
 
         if (s == 0)
         {
-            remember[s] = 1m; // une façon de "ne rien faire"
+            remember[s] = 1m; // a way of "doing nothing"
             return 1m;
         }
 
-        // pour s >= 1, calcul récursif avec mémoïsation
+        // for s >= 1, recursive calculation with memoization
         decimal ways = CountWaysToClimb(s - 1, remember) + CountWaysToClimb(s - 2, remember) + CountWaysToClimb(s - 3, remember);
         remember[s] = ways;
         return ways;
@@ -94,4 +94,3 @@ public static class Recursion
         currPath.RemoveAt(currPath.Count - 1);
     }
 }
-// ...existing code...
